@@ -33,7 +33,7 @@ const Footer = () => {
       <Link to="/course/marketing" className="hover:text-white cursor-pointer">Marketing</Link>
     </li>
     <li>
-      <Link to="/course/business" className="hover:text-white cursor-pointer">Buisness</Link>
+      <Link to="/course/business" className="hover:text-white cursor-pointer">Business</Link>
     </li>
   </ul>
 </div>
@@ -63,16 +63,16 @@ const Footer = () => {
             <p className="text-blue-100 text-sm">Email: support@skillupacademy.com</p>
             <p className="text-blue-100 text-sm">Phone: +91 1234 567 890</p>
             <div className="flex justify-center md:justify-start space-x-4 mt-4">
-              <a href="#" className="hover:text-white">
+              <a href="https://www.facebook.com/" className="hover:text-white">
                 <Facebook size={20} />
               </a>
-              <a href="#" className="hover:text-white">
+              <a href="https://x.com/" className="hover:text-white">
                 <Twitter size={20} />
               </a>
-              <a href="#" className="hover:text-white">
+              <a href="https://www.instagram.com/?flo=true" className="hover:text-white">
                 <Instagram size={20} />
               </a>
-              <a href="#" className="hover:text-white">
+              <a href="https://www.linkedin.com/jobs?mcid=7389968267391488000&src=go-pa&trk=sem-ga_campid.23205437885_asid._crid._kw._d.c_tid._n.x_mt._geo.9050528&cid=&gclsrc=aw.ds&gad_source=1&gad_campaignid=23200214304&gbraid=0AAAAAogN_Ly-zIUJc4xkKQlo_vyNY_-RX&gclid=EAIaIQobChMIirfLtvX4kAMVyKlmAh2DlS39EAAYASAAEgKTa_D_BwE" className="hover:text-white">
                 <Linkedin size={20} />
               </a>
             </div>

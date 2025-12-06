@@ -11,7 +11,7 @@ const Recognition = () => {
     <section className="bg-blue-50 py-16">
       <div className="container mx-auto px-6 text-center">
         {/* Heading */}
-        <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-800 mb-10">
+        <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-700 mb-10">
           Industry Recognition for SkillUp LMS Software
         </h2>
 

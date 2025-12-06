@@ -1,11 +1,49 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
+import API from "../api";
 
 export default function UpcomingAssignments() {
-  const assignments = [
-    { id: 1, title: "React Components", course: "Web Development", due: "Oct 28, 2025", status: "Pending" },
-    { id: 2, title: "Database Project", course: "DBMS", due: "Oct 30, 2025", status: "In Progress" },
-    { id: 3, title: "Networking Quiz", course: "Computer Networks", due: "Nov 2, 2025", status: "Completed" },
-  ];
+  const [assignments, setAssignments] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchAssignments = async () => {
+      try {
+        setLoading(true);
+        const response = await API.get("student/assignments/");
+        if (response.data && response.data.length > 0) {
+          setAssignments(response.data);
+        }
+      } catch (error) {
+        console.error("Error fetching assignments:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchAssignments();
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="bg-white p-5 rounded-2xl shadow">
+        <h3 className="text-lg font-semibold mb-4">Upcoming Assignments</h3>
+        <div className="space-y-2">
+          {[1, 2, 3].map((i) => (
+            <div key={i} className="h-12 bg-gray-100 animate-pulse rounded"></div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  if (assignments.length === 0) {
+    return (
+      <div className="bg-white p-5 rounded-2xl shadow">
+        <h3 className="text-lg font-semibold mb-4">Upcoming Assignments</h3>
+        <p className="text-gray-500">No assignments found.</p>
+      </div>
+    );
+  }
 
   return (
     <div className="bg-white p-5 rounded-2xl shadow">
@@ -18,10 +56,10 @@ export default function UpcomingAssignments() {
               <th className="pb-2">Course</th>
               <th className="pb-2">Due Date</th>
               <th className="pb-2">Status</th>
-            </tr>
-          </thead>
+            </tr>    
+          </thead>     
           <tbody>
-            {assignments.map((a) => (
+            {assignments.map((a) => (  
               <tr key={a.id} className="border-b last:border-0">
                 <td className="py-2">{a.title}</td>
                 <td>{a.course}</td>
@@ -33,7 +71,9 @@ export default function UpcomingAssignments() {
                         ? "bg-green-100 text-green-600"
                         : a.status === "In Progress"
                         ? "bg-yellow-100 text-yellow-600"
-                        : "bg-red-100 text-red-600"
+                        : a.status === "Overdue"
+                        ? "bg-red-100 text-red-600"
+                        : "bg-gray-100 text-gray-600"
                     }`}
                   >
                     {a.status}
